@@ -1,0 +1,120 @@
+/* Styles pour les différentes qirâ'at */
+
+/* Placeholder pour qirâ'at non-Hafs */
+.qiraa-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, #faf8f3 0%, #f5f2ed 100%);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+}
+
+.qiraa-placeholder h3 {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-size: 2rem;
+  color: var(--mushaf-dark-blue);
+  margin: 0 0 var(--spacing-md) 0;
+  direction: rtl;
+}
+
+.qiraa-placeholder p {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: var(--spacing-sm) 0;
+  direction: rtl;
+}
+
+/* Styles spécifiques pour chaque qirâ'a */
+.qiraa-hafs {
+  font-family: 'KFGQPC Uthmanic Hafs', 'Amiri Quran', serif;
+}
+
+.qiraa-warsh {
+  font-family: 'Maghribi Mabsut', 'KFGQPC Uthmanic Hafs', serif;
+}
+
+.qiraa-qalon {
+  font-family: 'Qalun Font', 'KFGQPC Uthmanic Hafs', serif;
+}
+
+/* Indicateurs de qirâ'a dans le header */
+.qiraa-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--mushaf-gold);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: 'Noto Sans Arabic', sans-serif;
+}
+
+.qiraa-indicator.hafs {
+  background: linear-gradient(135deg, var(--mushaf-gold), #b8941f);
+}
+
+.qiraa-indicator.warsh {
+  background: linear-gradient(135deg, #2d5016, #1a4d0a);
+}
+
+.qiraa-indicator.qalon {
+  background: linear-gradient(135deg, #1a365d, #0f2847);
+}
+
+/* Messages de chargement spécifiques */
+.loading-hafs {
+  color: var(--mushaf-gold);
+}
+
+.loading-warsh {
+  color: var(--mushaf-green);
+}
+
+.loading-qalon {
+  color: var(--mushaf-dark-blue);
+}
+
+/* Animations pour les transitions de qirâ'a */
+.qiraa-transition {
+  animation: qiraaFade 0.5s ease-in-out;
+}
+
+@keyframes qiraaFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive pour mobile */
+@media (max-width: 412px) {
+  .qiraa-placeholder {
+    padding: var(--spacing-lg);
+    min-height: 50vh;
+  }
+  
+  .qiraa-placeholder h3 {
+    font-size: 1.5rem;
+  }
+  
+  .qiraa-placeholder p {
+    font-size: 1rem;
+  }
+  
+  .qiraa-indicator {
+    font-size: 0.7rem;
+    padding: 2px var(--spacing-xs);
+  }
+}

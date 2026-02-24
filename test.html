@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Irtaki</title>
+    <style>
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f2ed 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .test-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        .test-title {
+            font-size: 2rem;
+            color: #1a365d;
+            margin: 0 0 20px 0;
+        }
+        
+        .test-text {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        
+        .arabic {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+        
+        .btn {
+            background: #d4af37;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: background 0.2s ease;
+        }
+        
+        .btn:hover {
+            background: #b8941f;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">Irtaki Test</h1>
+        <p class="test-text">Application de mémorisation du Coran</p>
+        <p class="arabic">المصحف الشريف</p>
+        <button class="btn" onclick="testClick()">Test Clic</button>
+        <button class="btn" onclick="console.log('Console test')">Console Test</button>
+        <p id="result" style="margin-top: 20px; color: #27ae60;"></p>
+    </div>
+
+    <script>
+        function testClick() {
+            console.log('Test click successful!');
+            document.getElementById('result').textContent = '✅ Clic fonctionnel!';
+        }
+        
+        console.log('Test page loaded successfully');
+    </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+/* Irtaki Quran App - Optimized for Samsung S22 Ultra */
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500;700&display=swap');
+
+@import './fonts.css';
+@import './components.css';
+@import './mushaf.css';
+@import './qiraa.css';
+
+:root {
+  /* Samsung S22 Ultra optimization - 1440x3120 pixels, ~3x density */
+  --safe-area-inset-top: env(safe-area-inset-top);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom);
+  --safe-area-inset-left: env(safe-area-inset-left);
+  --safe-area-inset-right: env(safe-area-inset-right);
+  
+  /* Colors inspired by traditional Mushaf */
+  --mushaf-gold: #d4af37;
+  --mushaf-dark-blue: #1a365d;
+  --mushaf-cream: #faf8f3;
+  --mushaf-brown: #8b4513;
+  --mushaf-green: #2d5016;
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --border-color: #e1e8ed;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+  
+  /* Touch-friendly sizes */
+  --touch-target: 48px;
+  --border-radius: 12px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--mushaf-cream) 0%, #f5f2ed 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Prevent zoom on input focus */
+  touch-action: manipulation;
+}
+
+/* Arabic text styling */
+.arabic {
+  font-family: 'Amiri Quran', 'Noto Sans Arabic', serif;
+  text-align: right;
+  direction: rtl;
+  line-height: 2.5;
+  font-size: 1.5rem;
+}
+
+.uthmani {
+  font-family: 'Amiri Quran', serif;
+  text-align: right;
+  direction: rtl;
+  line-height: 2.8;
+  font-size: 1.6rem;
+  color: var(--mushaf-dark-blue);
+}
+
+/* Mobile-first responsive design */
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  padding-top: calc(var(--spacing-md) + var(--safe-area-inset-top));
+  padding-bottom: calc(var(--spacing-md) + var(--safe-area-inset-bottom));
+}
+
+/* Touch-friendly buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--mushaf-gold), #b8941f);
+  color: white;
+  box-shadow: var(--shadow-light);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--mushaf-dark-blue);
+  border: 2px solid var(--border-color);
+}
+
+.btn-full {
+  width: 100%;
+  margin: var(--spacing-xs) 0;
+}
+
+/* Mushaf cover styling */
+.mushaf-cover {
+  background: linear-gradient(135deg, var(--mushaf-dark-blue) 0%, #2c5282 100%);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  color: white;
+  text-align: center;
+  box-shadow: var(--shadow-medium);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.mushaf-cover::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.mushaf-cover:active {
+  transform: scale(0.98);
+}
+
+.mushaf-title {
+  font-family: 'Amiri Quran', serif;
+  font-size: 2.5rem;
+  margin: 0 0 var(--spacing-md) 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mushaf-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Selection grid */
+.selection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.selection-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.selection-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--mushaf-gold);
+}
+
+.selection-card:active {
+  transform: translateY(0);
+}
+
+.selection-card.active {
+  background: linear-gradient(135deg, var(--mushaf-gold), #b8941f);
+  color: white;
+  border-color: var(--mushaf-gold);
+  border: 3px solid var(--mushaf-gold);
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.selection-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--spacing-sm) auto;
+  opacity: 0.8;
+}
+
+.selection-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: var(--spacing-xs) 0;
+}
+
+.selection-subtitle {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin: 0;
+}
+
+/* Samsung S22 Ultra specific optimizations */
+@media (min-width: 384px) {
+  /* Small phones */
+  .container {
+    padding: var(--spacing-lg);
+  }
+  
+  .mushaf-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Tablets and larger phones */
+  html {
+    font-size: 18px;
+  }
+  
+  .selection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop */
+  .container {
+    max-width: 1024px;
+  }
+  
+  .selection-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Prevent pull-to-refresh */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mushaf-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mushaf-gold);
+  border-radius: 3px;
+}
+
+/* Loading animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

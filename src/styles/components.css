@@ -1,0 +1,165 @@
+/* Component-specific styles */
+
+/* Mushaf Cover */
+.mushaf-cover-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--spacing-xl);
+}
+
+.mushaf-decoration {
+  margin: var(--spacing-lg) 0;
+}
+
+.islamic-pattern {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border: 3px solid rgba(212, 175, 55, 0.3);
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+}
+
+.islamic-pattern::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  border-radius: 50%;
+}
+
+.islamic-pattern::after {
+  content: '﷽';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  color: var(--mushaf-gold);
+}
+
+.mushaf-instruction {
+  margin-top: var(--spacing-xl);
+  font-size: 1.2rem;
+  opacity: 0.8;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Selection Screen */
+.selection-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.selection-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.selection-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--mushaf-gold);
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.selection-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.language-flag {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.selection-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.selection-actions {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Quran Reader */
+.quran-reader {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+/* Icon styling */
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive adjustments for Samsung S22 Ultra */
+@media (max-width: 412px) {
+  .mushaf-title {
+    font-size: 2rem;
+  }
+  
+  .selection-title {
+    font-size: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.2rem;
+  }
+  
+  .selection-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+}
+
+/* Touch optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .selection-card {
+    min-height: 80px;
+  }
+  
+  .btn {
+    min-height: 56px;
+    font-size: 1.1rem;
+  }
+}
