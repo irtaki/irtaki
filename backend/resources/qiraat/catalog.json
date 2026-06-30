@@ -1,0 +1,26 @@
+[
+  {
+    "id": "asim",
+    "name_ar": "عاصم",
+    "name_en": "Asim",
+    "riwayat": [
+      {
+        "id": "asim_hafs",
+        "name_ar": "حفص",
+        "name_en": "Hafs",
+        "turuq": [
+          {
+            "id": "asim_hafs_ubayd",
+            "name_ar": "عبيد بن الصباح",
+            "name_en": "Ubayd bin al-Sabbah"
+          },
+          {
+            "id": "asim_hafs_amr",
+            "name_ar": "عمرو بن الصباح",
+            "name_en": "Amr bin al-Sabbah"
+          }
+        ]
+      }
+    ]
+  }
+]
